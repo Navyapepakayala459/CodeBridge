@@ -1,0 +1,80 @@
+# Every secret and environment specific value comes from an environment variable.
+# See .env.example in the project root for the full list.
+spring:
+  application.name: codebridge
+  config.import: "optional:file:../.env[.properties],optional:file:.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/codebridge}
+    username: ${DB_USERNAME:codebridge}
+    password: ${DB_PASSWORD:codebridge}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  session:
+    timeout: 12h
+    jdbc.initialize-schema: never
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native
+  servlet.session.cookie:
+    name: CODEBRIDGE_SESSION
+    http-only: true
+    same-site: lax
+    secure: ${COOKIE_SECURE:false}
+  error.include-message: never
+
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /api/docs
+    csrf.enabled: true
+  api-docs.path: /api/openapi
+
+codebridge:
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  ai:
+    provider: ${AI_PROVIDER:anthropic}        # anthropic, gemini or openai
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:16000}
+    max-attempts: 2
+    timeout: ${AI_TIMEOUT:90s}
+    daily-token-limit: ${AI_DAILY_TOKEN_LIMIT:200000}
+    input-price-per-million: ${AI_INPUT_PRICE_PER_MILLION:}
+    output-price-per-million: ${AI_OUTPUT_PRICE_PER_MILLION:}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-opus-5-6}
+      base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-6.3-astra}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+  judge0:
+    base-url: ${CODE_RUNNER_URL:${JUDGE0_BASE_URL:}}
+    api-key: ${JUDGE0_API_KEY:}
+    rapidapi-host: ${JUDGE0_RAPIDAPI_HOST:}   # set only when you use Judge0 through RapidAPI
+    cpu-seconds: 3
+    wall-seconds: 10
+    memory-kb: 256000
+    output-kb: 1024
+    poll-interval: 700ms
+    timeout: 60s
+    language-ids:
+      java: ${JUDGE0_JAVA_ID:62}
+      python: ${JUDGE0_PYTHON_ID:71}
+      c: ${JUDGE0_C_ID:50}
+      cpp: ${JUDGE0_CPP_ID:54}
+  rate-limit:
+    login-per-minute: 10
+    ai-per-minute: 12
+    execution-per-minute: 12

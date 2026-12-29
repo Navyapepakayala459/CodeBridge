@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "understanding": {
+      "type": "string",
+      "enum": [
+        "STRONG",
+        "PARTIAL",
+        "WEAK"
+      ]
+    },
+    "feedback": {
+      "type": "string"
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "understanding",
+    "feedback",
+    "gaps"
+  ],
+  "additionalProperties": false
+}

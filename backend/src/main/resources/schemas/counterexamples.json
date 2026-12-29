@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "INCORRECT_INITIALIZATION",
+              "OFF_BY_ONE",
+              "MISSING_BASE_CASE",
+              "INCORRECT_LOOP_BOUNDARY",
+              "MISSING_CONDITION",
+              "UNHANDLED_NEGATIVE_VALUES",
+              "MISSING_EMPTY_INPUT",
+              "MISSING_EDGE_CASE",
+              "INCORRECT_DATA_STRUCTURE",
+              "INVALID_ASSUMPTION",
+              "NON_TERMINATION",
+              "INCOMPLETE_LOGIC",
+              "INCORRECT_LOGIC"
+            ]
+          },
+          "input": {
+            "type": "string",
+            "description": "Exact program input in the problem's input format"
+          },
+          "expectedOutput": {
+            "type": "string",
+            "description": "Correct output"
+          },
+          "predictedOutput": {
+            "type": "string",
+            "description": "Output the pseudocode as written would give, or empty when it cannot be inferred"
+          },
+          "pseudocodeStep": {
+            "type": "string",
+            "description": "The pseudocode line responsible"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Why the pseudocode fails on this input"
+          },
+          "guidance": {
+            "type": "string",
+            "description": "A question or nudge that does not reveal the fix"
+          }
+        },
+        "required": [
+          "category",
+          "input",
+          "expectedOutput",
+          "predictedOutput",
+          "pseudocodeStep",
+          "explanation",
+          "guidance"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "counterexamples"
+  ],
+  "additionalProperties": false
+}

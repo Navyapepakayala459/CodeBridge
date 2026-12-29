@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "properties": {
+    "readabilityScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Names, structure and clarity"
+    },
+    "qualityScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Sound, idiomatic implementation without waste"
+    },
+    "consistencyScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "How closely the code follows the final pseudocode"
+    },
+    "approachDiffers": {
+      "type": "boolean"
+    },
+    "consistencyNote": {
+      "type": "string"
+    },
+    "estimatedTime": {
+      "type": "string",
+      "description": "Big-O of the code"
+    },
+    "estimatedSpace": {
+      "type": "string",
+      "description": "Big-O of extra memory"
+    },
+    "complexityNote": {
+      "type": "string"
+    },
+    "potentialIssues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "readabilityScore",
+    "qualityScore",
+    "consistencyScore",
+    "approachDiffers",
+    "consistencyNote",
+    "estimatedTime",
+    "estimatedSpace",
+    "complexityNote",
+    "potentialIssues",
+    "suggestions",
+    "summary"
+  ],
+  "additionalProperties": false
+}

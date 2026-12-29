@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "properties": {
+    "objective": {
+      "type": "string"
+    },
+    "inputAttributes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "outputRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "description": "Only constraints the statement gives"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8
+    },
+    "edgeCases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "dataStructures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6
+    },
+    "expectedComplexity": {
+      "type": "string",
+      "description": "Empty when it cannot be inferred"
+    },
+    "needsClarification": {
+      "type": "boolean"
+    },
+    "clarifyingQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "objective",
+    "inputAttributes",
+    "outputRequirements",
+    "constraints",
+    "concepts",
+    "edgeCases",
+    "dataStructures",
+    "expectedComplexity",
+    "needsClarification",
+    "clarifyingQuestions"
+  ],
+  "additionalProperties": false
+}

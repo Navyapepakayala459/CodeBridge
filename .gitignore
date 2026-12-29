@@ -1,0 +1,11 @@
+.env
+node_modules/
+dist/
+target/
+__pycache__/
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+test-results/
+playwright-report/

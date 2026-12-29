@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-2: #18233b;
+  --line: #25324d;
+  --text: #e6ecf7;
+  --muted: #9fb0cc;
+  --accent: #5b9dff;
+  --button: #2f6fed;
+  --button-hover: #2560d6;
+  --good: #4ade9b;
+  --warn: #f5c04e;
+  --bad: #ff8b8b;
+  --chart-1: #3987e5;
+  --chart-2: #199e70;
+  --chart-3: #9085e9;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #eaf0f9;
+  --line: #d4deed;
+  --text: #111a2e;
+  --muted: #4a5b78;
+  --accent: #1f5fe0;
+  --button: #1f5fe0;
+  --button-hover: #194fbe;
+  --good: #0c7a4b;
+  --warn: #8a5a00;
+  --bad: #c02f37;
+  --chart-1: #2a78d6;
+  --chart-2: #1baf7a;
+  --chart-3: #7c5cff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Highlights the pseudocode line that the feedback refers to. */
+.line-flagged {
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+}
+.line-flagged-margin {
+  border-left: 3px solid var(--warn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

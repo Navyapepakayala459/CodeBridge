@@ -1,0 +1,200 @@
+{
+  "type": "object",
+  "properties": {
+    "logicScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Is the main idea correct"
+    },
+    "completenessScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Are all required steps present"
+    },
+    "edgeCaseScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Are boundary inputs handled"
+    },
+    "dataStructureScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Are the chosen structures suitable"
+    },
+    "terminationScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Do all loops and recursion end correctly"
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "How sure you are of this evaluation"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "INCORRECT_INITIALIZATION",
+              "OFF_BY_ONE",
+              "MISSING_BASE_CASE",
+              "INCORRECT_LOOP_BOUNDARY",
+              "MISSING_CONDITION",
+              "UNHANDLED_NEGATIVE_VALUES",
+              "MISSING_EMPTY_INPUT",
+              "MISSING_EDGE_CASE",
+              "INCORRECT_DATA_STRUCTURE",
+              "INVALID_ASSUMPTION",
+              "NON_TERMINATION",
+              "INCOMPLETE_LOGIC",
+              "INCORRECT_LOGIC"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "pseudocodeStep": {
+            "type": "string",
+            "description": "Quote the line, or empty when a step is missing"
+          },
+          "description": {
+            "type": "string"
+          },
+          "guidance": {
+            "type": "string",
+            "description": "Does not reveal the fix"
+          }
+        },
+        "required": [
+          "category",
+          "severity",
+          "pseudocodeStep",
+          "description",
+          "guidance"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    },
+    "missingRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "INCORRECT_INITIALIZATION",
+              "OFF_BY_ONE",
+              "MISSING_BASE_CASE",
+              "INCORRECT_LOOP_BOUNDARY",
+              "MISSING_CONDITION",
+              "UNHANDLED_NEGATIVE_VALUES",
+              "MISSING_EMPTY_INPUT",
+              "MISSING_EDGE_CASE",
+              "INCORRECT_DATA_STRUCTURE",
+              "INVALID_ASSUMPTION",
+              "NON_TERMINATION",
+              "INCOMPLETE_LOGIC",
+              "INCORRECT_LOGIC"
+            ]
+          },
+          "input": {
+            "type": "string",
+            "description": "Exact program input in the problem's input format"
+          },
+          "expectedOutput": {
+            "type": "string",
+            "description": "Correct output"
+          },
+          "predictedOutput": {
+            "type": "string",
+            "description": "Output the pseudocode as written would give, or empty when it cannot be inferred"
+          },
+          "pseudocodeStep": {
+            "type": "string",
+            "description": "The pseudocode line responsible"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Why the pseudocode fails on this input"
+          },
+          "guidance": {
+            "type": "string",
+            "description": "A question or nudge that does not reveal the fix"
+          }
+        },
+        "required": [
+          "category",
+          "input",
+          "expectedOutput",
+          "predictedOutput",
+          "pseudocodeStep",
+          "explanation",
+          "guidance"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2
+    },
+    "improvements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4,
+      "description": "What got better since the previous attempt. Empty on a first attempt"
+    },
+    "nextAction": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "logicScore",
+    "completenessScore",
+    "edgeCaseScore",
+    "dataStructureScore",
+    "terminationScore",
+    "confidence",
+    "strengths",
+    "errors",
+    "missingRequirements",
+    "counterexamples",
+    "improvements",
+    "nextAction",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

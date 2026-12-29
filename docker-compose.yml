@@ -1,0 +1,77 @@
+name: codebridge
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: codebridge
+      POSTGRES_USER: ${DB_USERNAME:-codebridge}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env and set DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d codebridge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/codebridge
+      # The built-in runner, unless CODE_RUNNER_URL in .env names a Judge0 server
+      CODE_RUNNER_URL: ${CODE_RUNNER_URL:-http://web:2358}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    restart: unless-stopped
+
+  # Runs student programs. It has no network and gets nothing from .env. The web container passes requests to it
+  # through a socket file in a shared volume.
+  runner:
+    build: ./runner
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID] # used to give each program its own user without any rights
+    security_opt: ["no-new-privileges:true"]
+    sysctls: # no shared memory or messages between programs
+      kernel.shmmni: 0
+      kernel.msgmni: 0
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 400
+    tmpfs:
+      - /work:exec,mode=0711,size=256m
+      - /dev/shm:mode=0755,size=1m
+    volumes:
+      - runner-socket:/run/runner
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    volumes:
+      - runner-socket:/run/runner:ro
+    depends_on:
+      runner:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  database:
+  runner-socket:

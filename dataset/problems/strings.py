@@ -1,0 +1,73 @@
+from itertools import groupby
+from ._common import problem
+
+LINE = "import sys\ns = sys.stdin.read()\ns = s[:-1] if s.endswith('\\n') else s\nassert '\\n' not in s\n"
+
+problem(
+    slug="mirror-phrase", title="Mirror Phrase", topic="STRINGS", difficulty="EASY",
+    description="A mirror phrase reads the same forwards and backwards when you ignore everything except letters and digits, and ignore upper or lower case. Decide whether a phrase is a mirror phrase. A phrase with no letters or digits counts as a mirror phrase.",
+    input_format="One line containing the phrase. It may contain spaces and punctuation.",
+    output_format="Print YES or NO.",
+    constraints="1 <= length <= 1000\nThe phrase uses printable ASCII characters.",
+    explanation="'Never odd or even' becomes 'neveroddoreven', which is the same in reverse.",
+    time="O(n)", space="O(1)",
+    objective="Check whether the letters and digits of a phrase form a palindrome.",
+    concepts=["Two pointers", "Character filtering", "Case conversion"],
+    edge_cases=["No letters or digits", "Mixed upper and lower case", "Digits in the phrase", "One character"],
+    data_structures=["String"],
+    hints=["Which characters matter when you compare the two ends?",
+           "What does your approach do when one end is a space or a comma and the other is a letter?",
+           "Move each end inward past ignored characters first, then compare the two in the same case."],
+    ref="s = input()\nt = [c.lower() for c in s if c.isalnum()]\ni, j = 0, len(t) - 1\nok = True\nwhile i < j:\n    if t[i] != t[j]:\n        ok = False\n        break\n    i += 1\n    j -= 1\nprint('YES' if ok else 'NO')\n",
+    validate=LINE + "assert 1 <= len(s) <= 1000 and all(32 <= ord(c) < 127 for c in s)\n",
+    check=lambda s: (lambda t: "YES" if t == t[::-1] else "NO")("".join(filter(str.isalnum, s.upper()))),
+    gen=lambda r: (lambda h: h + r.choice(["", "x", " "]) + (h[::-1].upper() if r.random() < .7 else h) + "\n")("".join(r.choice("ab, 1") for _ in range(r.randint(1, 6)))),
+    samples=["Never odd or even\n", "Code Bridge\n"],
+    hidden=["?!\n", "a\n", "1a2\n", "A man, a plan, a canal: Panama\n", "ab\n", "0P\n"],
+)
+
+problem(
+    slug="compress-the-signal", title="Compress the Signal", topic="STRINGS", difficulty="EASY",
+    description="A signal is a word of lowercase letters. Shorten it by replacing each group of equal neighbouring letters with the letter followed by the size of the group. Write the size even when it is 1.",
+    input_format="One line containing the signal.",
+    output_format="Print the shortened signal.",
+    constraints="1 <= length <= 1000\nOnly lowercase letters a to z.",
+    explanation="aaabcc has three a, one b and two c, so the answer is a3b1c2.",
+    time="O(n)", space="O(n)",
+    objective="Run-length encode a word.",
+    concepts=["Counting consecutive items", "Building a result"],
+    edge_cases=["Only one letter", "All letters equal", "No equal neighbours", "The last group", "Groups of 10 or more"],
+    data_structures=["String"],
+    hints=["How do you know that a group has ended?",
+           "What happens to the final group, when there is no next letter to compare with?",
+           "Write a group out when the letter changes, and once more after the loop finishes."],
+    ref="s = input().strip()\nout = []\ncount = 1\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        count += 1\n    else:\n        out.append(s[i - 1] + str(count))\n        count = 1\nout.append(s[-1] + str(count))\nprint(''.join(out))\n",
+    validate=LINE + "assert 1 <= len(s) <= 1000 and all('a' <= c <= 'z' for c in s)\n",
+    check=lambda s: "".join(k + str(len(list(g))) for k, g in groupby(s.strip())),
+    gen=lambda r: "".join(r.choice("abc") * r.randint(1, 4) for _ in range(r.randint(1, 7))) + "\n",
+    samples=["aaabcc\n", "xyz\n"],
+    hidden=["a\n", "zzzzzzzzzzzz\n", "abab\n", "aab\n", "abb\n"],
+)
+
+problem(
+    slug="reverse-word-order", title="Reverse Word Order", topic="STRINGS", difficulty="MEDIUM",
+    description="Print the words of a sentence in reverse order. The sentence may contain extra spaces, but the answer must have exactly one space between words and none at the ends.",
+    input_format="One line containing the sentence. It has at least one word.",
+    output_format="Print the words in reverse order separated by single spaces.",
+    constraints="1 <= length <= 1000\nLowercase letters and spaces only.",
+    explanation="The words 'think then code' in reverse order are 'code then think'.",
+    time="O(n)", space="O(n)",
+    objective="Reverse the order of words while cleaning up spaces.",
+    concepts=["Splitting text into words", "Reversal"],
+    edge_cases=["Leading or trailing spaces", "Several spaces between words", "Only one word"],
+    data_structures=["String", "Array"],
+    hints=["What exactly is a word when there can be several spaces in a row?",
+           "Does your approach create empty words when two spaces are next to each other?",
+           "Collect only the non-empty words, then go through that collection from the end."],
+    ref="words = input().split()\nprint(' '.join(reversed(words)))\n",
+    validate=LINE + "assert 1 <= len(s) <= 1000 and s.split() and all(c == ' ' or 'a' <= c <= 'z' for c in s)\n",
+    check=lambda s: (lambda w: " ".join(w[::-1]))([x for x in s.strip("\n").split(" ") if x]),
+    gen=lambda r: "".join(" " * r.randint(0, 2) + r.choice(["sun", "moon", "a", "sky", "be"]) + " " for _ in range(r.randint(1, 7))) + "\n",
+    samples=["think then code\n", "  hello   world \n"],
+    hidden=["one\n", "   one\n", "a b\n", "a a b\n"],
+)
